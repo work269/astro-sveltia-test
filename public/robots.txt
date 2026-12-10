@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://astro-sveltia-test.pages.dev/sitemap-index.xml
+Sitemap: https://astro-sveltia-test-52i.pages.dev/sitemap-index.xml
