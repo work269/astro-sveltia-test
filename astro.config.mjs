@@ -1,0 +1,10 @@
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  // Your public URL. Change this if Cloudflare gives you a different one.
+  site: 'https://astro-sveltia-test.pages.dev',
+  output: 'static',
+  trailingSlash: 'always',
+  integrations: [sitemap()],
+});

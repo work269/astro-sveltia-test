@@ -1,0 +1,22 @@
+backend:
+  name: github
+  repo: jobnagringa-admin/astro-sveltia-test
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Post
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, type: date, default: '{{now}}' }
+      - { label: Description, name: description, widget: text }
+      - { label: Body, name: body, widget: markdown }
