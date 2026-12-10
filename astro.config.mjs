@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://astro-sveltia-test-52i.pages.dev',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
 });
