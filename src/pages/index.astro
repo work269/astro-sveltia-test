@@ -8,12 +8,21 @@ const posts = (await getCollection('blog')).sort(
 ---
 <Base title="My Blog" description="A simple blog built with Astro and Sveltia CMS.">
   <h1>My Blog</h1>
-  <ul>
+  <ul class="posts">
     {posts.map((post) => (
       <li>
         <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-        {' '}<time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
+        <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
+        <p>{post.data.description}</p>
       </li>
     ))}
   </ul>
 </Base>
+
+<style>
+  .posts { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .posts li { padding: 1.25rem 0; border-top: 1px solid #eee; }
+  .posts li:first-child { border-top: none; padding-top: 0; }
+  .posts a { font-size: 1.4rem; font-weight: 700; display: block; }
+  .posts p { margin: 0.25rem 0 0; color: #555; }
+</style>
