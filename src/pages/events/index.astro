@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatEventDate, localIso } from '../../lib/format';
+
+const all = (await getCollection('events')).sort(
+  (a, b) => a.data.start.valueOf() - b.data.start.valueOf()
+);
+// "Now" is the moment the site was last built.
+const now = Date.now();
+const upcoming = all.filter((e) => (e.data.end ?? e.data.start).valueOf() >= now);
+const past = all.filter((e) => (e.data.end ?? e.data.start).valueOf() < now).reverse();
+---
+<Base title="Events | My Blog" description="Upcoming and past events.">
+  <h1>Events</h1>
+
+  <h2>Upcoming</h2>
+  {upcoming.length === 0 && <p>No upcoming events.</p>}
+  <ul class="events">
+    {upcoming.map((e) => (
+      <li>
+        <a href={`/events/${e.id}/`}>{e.data.title}</a>
+        <time datetime={localIso(e.data.start)}>{formatEventDate(e.data.start)}</time>
+        <span class="loc">{e.data.location}</span>
+      </li>
+    ))}
+  </ul>
+
+  {past.length > 0 && (
+    <>
+      <h2>Past</h2>
+      <ul class="events past">
+        {past.map((e) => (
+          <li>
+            <a href={`/events/${e.id}/`}>{e.data.title}</a>
+            <time datetime={localIso(e.data.start)}>{formatEventDate(e.data.start)}</time>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</Base>
+
+<style>
+  .events { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .events li { padding: 1rem 0; border-top: 1px solid #eee; }
+  .events li:first-child { border-top: none; padding-top: 0; }
+  .events a { font-size: 1.3rem; font-weight: 700; display: block; }
+  .events time, .events .loc { display: block; color: #555; }
+  .past a { font-size: 1.1rem; color: #555; }
+</style>

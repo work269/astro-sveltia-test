@@ -20,3 +20,20 @@ collections:
       - { label: Date, name: date, widget: datetime, type: date, default: '{{now}}' }
       - { label: Description, name: description, widget: text }
       - { label: Body, name: body, widget: markdown }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    sortable_fields: [start, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Starts, name: start, widget: datetime }
+      - { label: Ends, name: end, widget: datetime, required: false }
+      - { label: Location, name: location, widget: string, hint: 'Address, venue name, or "Online"' }
+      - { label: Short description, name: description, widget: text }
+      - { label: Details, name: body, widget: markdown, required: false }
