@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: jobnagringa-admin/astro-sveltia-test
+  repo: work269/astro-sveltia-test
   branch: main
 
 media_folder: public/images
